@@ -1,7 +1,7 @@
 # Review
 The section with a proposals in review.
 
-## Many-to-many relations in manifests
+## Many-to-many (nested) relations in manifests
 
 Consider the problem where under a single resource there are several nested entities. For instance, under a `node set` can be more than one `node`. 
 
