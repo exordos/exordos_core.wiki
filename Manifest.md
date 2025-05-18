@@ -9,30 +9,30 @@ Requires:
   Core: [">= 0.0.0", "< 1.0.0"] 
 
 Resources:
-  Core.artifacts:
-    controller:
+  Core.Object.artifacts:
+    Controller:
       source: "https://github.com/orgs/infraguys/images/controller.img"
-    template:
+    Template:
       source: "https://github.com/orgs/infraguys/templates/template.j2"
 
-  Core.nodes:
-    controller:
+  Core.Compute.nodes:
+    Controller:
       cores: 1
       ram: 1024
-      image: "{{RESOURCE.Core.artifacts.controller.image_uuid}}"
+      image: "{{RESOURCE.Core.Object.artifacts.Controller.image_uuid}}"
       node_type: "VM"
 
-  Core.configs:
-    controller_conf:
+  Core.Config.configs:
+    ControllerConf:
       path: "/etc/controller/controller.env"
       target:
         kind: "node"
-        node: "{{RESOURCE.Core.nodes.controller.uuid}}"
+        node: "{{RESOURCE.Core.Compute.nodes.Controller.uuid}}"
       body:
         kind: "template"
-        template: "{{RESOURCE.Core.artifacts.template.location}}"
+        template: "{{RESOURCE.Core.Object.artifacts.Template.location}}"
         params:
-          node_ip: "{{RESOURCE.Core.nodes.controller.ipv4}}"
+          node_ip: "{{RESOURCE.Core.Compute.nodes.Controller.ipv4}}"
       on_change:
         kind: "command"
         command: "systemctl restart controller.service"
