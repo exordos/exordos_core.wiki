@@ -1,38 +1,39 @@
 An example of a simple manifest for an element.
 
 ```yaml
-Name: FooElement
+Name: foo_element
 SchemaVersion: 1
 Version: "0.0.1"
 
 Requires:
-  Core: [">= 0.0.0", "< 1.0.0"] 
+  core: [">= 0.0.0", "< 1.0.0"] 
 
 Resources:
-  Core.Object.artifacts:
-    Controller:
+  $core.object.artifacts:
+    controller:
       source: "https://github.com/orgs/infraguys/images/controller.img"
-    Template:
+    template:
       source: "https://github.com/orgs/infraguys/templates/template.j2"
 
-  Core.Compute.nodes:
-    Controller:
+  $core.compute.sets:
+    controller:
+      replicas: 3
       cores: 1
       ram: 1024
-      image: "{{RESOURCE.Core.Object.artifacts.Controller.image_uuid}}"
+      image: "$core.object.artifacts.$controller.image_uuid"
       node_type: "VM"
 
-  Core.Config.configs:
-    ControllerConf:
+  $core.config.configs:
+    controller_conf:
       path: "/etc/controller/controller.env"
       target:
-        kind: "node"
-        node: "{{RESOURCE.Core.Compute.nodes.Controller.uuid}}"
+        kind: "set"
+        node: "$core.compute.sets.$controller.uuid"
       body:
-        kind: "template"
-        template: "{{RESOURCE.Core.Object.artifacts.Template.location}}"
+        kind: "collection_template"
+        template: "$core.object.artifacts.$template.location"
         params:
-          node_ip: "{{RESOURCE.Core.Compute.nodes.Controller.ipv4}}"
+          node_ip: "$core.compute.sets.$controller.nodes[].ipv4"
       on_change:
         kind: "command"
         command: "systemctl restart controller.service"

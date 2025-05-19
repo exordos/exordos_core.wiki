@@ -1,79 +1,59 @@
 Example of manifests with new reference proposal.
 
 ```yaml
-Name: FooElement
+Name: foo_element
 SchemaVersion: 1
 Version: "0.0.1"
 
 Requires:
-  Core: [">= 0.0.0", "< 1.0.0"] 
+  core: [">= 0.0.0", "< 1.0.0"] 
 
 Resources:
-  Core.Object.artifacts:
-    Controller:
+  $core.object.artifacts:
+    controller:
       source: "https://github.com/orgs/infraguys/images/controller.img"
-    Template:
+    template:
       source: "https://github.com/orgs/infraguys/templates/template.j2"
 
-  Core.Compute.nodes:
-    Controller:
+  $core.compute.sets:
+    controller:
+      replicas: 3
       cores: 1
       ram: 1024
-      image: "$Core.Object.artifacts.Controller.image_uuid"
+      image: "$core.object.artifacts.$controller.image_uuid"
       node_type: "VM"
 
-  Core.Config.configs:
-    ControllerConf:
+  $core.config.configs:
+    controller_conf:
       path: "/etc/controller/controller.env"
       target:
-        kind: "node"
-        node: "$Core.Compute.nodes.Controller.uuid"
+        kind: "set"
+        node: "$core.compute.sets.$controller.uuid"
       body:
-        kind: "template"
-        template: "$Core.Object.artifacts.Template.location"
+        kind: "collection_template"
+        template: "$core.object.artifacts.$template.location"
         params:
-          node_ip: "$Core.Compute.nodes.Controller.ipv4"
+          node_ip: "$core.compute.sets.$controller.nodes[].ipv4"
       on_change:
         kind: "command"
         command: "systemctl restart controller.service"
 ```
 
-
+Nested resource reference example:
 ```yaml
-Name: FooElement
-SchemaVersion: 1
-Version: "0.0.1"
+$core.compute.sets.$xxx.nodes.$yyy.ports:
+    main_port:
+      ipv4: "127.0.0.1"
+      ipv6: "::1"
+```
 
-Requires:
-  Core: [">= 0.0.0", "< 1.0.0"] 
-
-Resources:
-  Core.Object.artifacts:
-    Controller:
-      source: "https://github.com/orgs/infraguys/images/controller.img"
-    Template:
-      source: "https://github.com/orgs/infraguys/templates/template.j2"
-
-  Core.Compute.sets:
-    Controller:
+Collection reference example:
+```yaml
+$core.compute.sets:
+    controller:
       replicas: 3
       cores: 1
       ram: 1024
-      image: "$Core.Object.artifacts.Controller.image_uuid"
+      image: "$core.object.artifacts[]"
       node_type: "VM"
-
-  Core.Config.configs:
-    ControllerConf:
-      path: "/etc/controller/controller.env"
-      target:
-        kind: "set"
-        node: "$Core.Compute.sets.Controller.uuid"
-      body:
-        kind: "collection_template"
-        template: "$Core.Object.artifacts.Template.location"
-        params:
-          node_ip: "$Core.Compute.sets.Controller.nodes[].ipv4"
-      on_change:
-        kind: "command"
-        command: "systemctl restart controller.service"
 ```
