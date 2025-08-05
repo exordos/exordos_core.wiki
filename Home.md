@@ -11,6 +11,7 @@ The main features of the Genesis Core are:
 - [DNS](DNS)
 - [Passwords](Passwords)
 - [Certificates](Certificates)
+- [SSH Keys](SSHKeys)
 
 An example of a simple manifest can be found on the [Manifest](Manifest) page.
 
