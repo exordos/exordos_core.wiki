@@ -37,3 +37,7 @@ As mentioned above, the target where the key should be placed. The target can be
 
 - **node** - the target is a node.
 - **set** - the target is a set of nodes. [Will be added soon]
+
+## Universal agent driver
+
+The Genesis Core contains the CP part which consists of API, builder and scheduler services. All work on the data plane is done by the [Universal agent driver](https://github.com/infraguys/gcl_sdk/wiki/universal_agent#sshkeycapabilitydriver) which is a part of the SDK.
