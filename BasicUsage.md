@@ -84,6 +84,16 @@ The return value is `json` object with the `access_token` field. Copy the token 
 
 ### Add hypervisor
 
+#### Libvirt via SSH (preffered)
+
+Create key in genesis core's VM for root user:
+```
+# ssh-keygen
+```
+
+Copy public key to hypervisor (recommended user is `ubuntu`)
+
+#### Libvirt via TCP connect
 We need to get access to libvirt via a tcp connection. By default the tcp connection is closed, so we need to enable it.
 
 **NOTE:** For development purposes we can use raw tcp connection. Don't use it in production.
@@ -108,6 +118,19 @@ sudo systemctl status libvirtd.service
 sudo systemctl status libvirtd.service | grep "libvirtd-tcp.socket"
 ```
 
+#### Configure ZFS for storage
+
+It's recommended to create distinct dataset for zvols:
+
+```bash
+zpool create rpool ... # create pool itself
+zfs create -o volmode=dev rpool/disks
+virsh pool-define-as --name rpool --source-name rpool/disks --type zfs
+virsh pool-start rpool
+```
+
+#### Config hypervisor in core
+
 Add the machine as a hypervisor, replace `XXXX` with the token from the previous step.:
 ```bash
 curl --location --globoff 'http://10.20.0.2:11010/v1/hypervisors/' \
@@ -119,8 +142,10 @@ curl --location --globoff 'http://10.20.0.2:11010/v1/hypervisors/' \
         "iface_mtu": 1500,
         "network_type": "network",
         "network": "genesis-core-net",
-        "storage_pool": "default",
-        "connection_uri": "qemu+tcp://10.20.0.1/system",
+        "storage_pool": "default", // for qcow
+        "storage_pool": "rpool", // for ZFS
+        "connection_uri": "qemu+tcp://10.20.0.1/system", // for TCP connect
+        "connection_uri": "qemu+ssh://ubuntu@10.20.0.1:22/system?no_verify=1", // for SSH connect
         "machine_prefix": "dev-"
     },
     "avail_cores": 4,
