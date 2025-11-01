@@ -127,6 +127,7 @@ zpool create rpool ... # create pool itself
 zfs create -o volmode=dev rpool/disks
 virsh pool-define-as --name rpool --source-name rpool/disks --type zfs
 virsh pool-start rpool
+virsh pool-autostart rpool
 ```
 
 #### Config hypervisor in core
