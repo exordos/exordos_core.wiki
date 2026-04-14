@@ -8,7 +8,6 @@ The main features of the Genesis Core are:
 - [Nodes](Nodes)
 - [Node Sets](NodeSets)
 - [IAM](IAM-%28Identity-and-Access-Management%29-Documentation)
-- [DNS](DNS)
 - [Passwords](Passwords)
 - [Certificates](Certificates)
 - [SSH Keys](SSHKeys)
