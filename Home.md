@@ -6,7 +6,6 @@ The main features of the Genesis Core are:
 
 - [Manifests](Manifests)
 - [Certificates](Certificates)
-- [SSH Keys](SSHKeys)
 
 An example of a simple manifest can be found on the [Manifest](Manifest) page.
 
