@@ -7,7 +7,6 @@ The main features of the Genesis Core are:
 - [Manifests](Manifests)
 - [Nodes](Nodes)
 - [Node Sets](NodeSets)
-- [Configs](Configs)
 - [IAM](IAM-%28Identity-and-Access-Management%29-Documentation)
 - [DNS](DNS)
 - [Passwords](Passwords)
