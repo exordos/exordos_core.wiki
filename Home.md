@@ -5,7 +5,6 @@ The Genesis Core is an open source software that offers a one turnkey solution t
 The main features of the Genesis Core are:
 
 - [Manifests](Manifests)
-- [IAM](IAM-%28Identity-and-Access-Management%29-Documentation)
 - [Certificates](Certificates)
 - [SSH Keys](SSHKeys)
 
